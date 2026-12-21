@@ -2,24 +2,24 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: seed
-  title: "Ultrastable seed"
-  description: "The code-only kernel a new autonomous system starts from: bootstrapper, tick Worker, roles, agent instructions and the loops that take it to criticality. A copy of seed/ in the Ultrastable platform."
+  name: app-signup-list-maple-efb6b23d9c
+  title: "app-signup-list-maple-efb6b23d9c"
+  description: "app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers."
   annotations:
-    github.com/project-slug: ultrastable/seed
-    backstage.io/source-location: "url:https://github.com/ultrastable/seed"
+    github.com/project-slug: ultrastable/app-signup-list-maple-efb6b23d9c
+    backstage.io/source-location: "url:https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c"
   tags:
     - autonomous-agents
+    - built-on-ultrastable
     - cloudflare-workers
-    - template
     - ultrastable
   links:
-    - url: "https://github.com/ultrastable/seed"
+    - url: "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c"
       title: "Source"
       icon: github
 spec:
-  type: template
-  lifecycle: production
+  type: service
+  lifecycle: experimental
   owner: "group:default/ultrastable"
   system: ultrastable
   dependsOn:

@@ -1,11 +1,11 @@
 {
- "repo": "ultrastable/seed",
- "description": "The code-only kernel a new autonomous system starts from: bootstrapper, tick Worker, roles, agent instructions and the loops that take it to criticality. A copy of seed/ in the Ultrastable platform.",
+ "repo": "ultrastable/app-signup-list-maple-efb6b23d9c",
+ "description": "app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers.",
  "homepage": "",
  "topics": [
   "autonomous-agents",
+  "built-on-ultrastable",
   "cloudflare-workers",
-  "template",
   "ultrastable"
  ],
  "settings": {
@@ -17,6 +17,6 @@
   "allow_update_branch": true,
   "delete_branch_on_merge": true,
   "private": false,
-  "is_template": true
+  "is_template": false
  }
 }

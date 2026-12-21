@@ -1,0 +1,12 @@
+{
+ "state": "waiting-for-idea",
+ "headline": "tell it your idea",
+ "link": "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c/issues/new?template=start.yml",
+ "manual_steps": 0,
+ "say": "Your system is ready to start. It needs one thing from you: what it should do, in your own words.",
+ "doing": "Nothing is built until you say. The form has one question; everything after that is done for you.",
+ "link_words": "Tell it your idea",
+ "cards_with_links": [
+  "GATE-IDEA"
+ ]
+}

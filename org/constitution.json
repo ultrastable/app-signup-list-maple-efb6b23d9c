@@ -1,0 +1,707 @@
+{
+ "constitution": "constitution",
+ "version": "1.0.0",
+ "rungs": [
+  "observed",
+  "assisted",
+  "delegated",
+  "autonomous",
+  "self-directed",
+  "self-modifying",
+  "self-extending"
+ ],
+ "ignition_stages": [
+  "unseeded",
+  "seeded",
+  "ticking",
+  "looping",
+  "closing",
+  "instrumented",
+  "critical",
+  "self-sustaining"
+ ],
+ "bootstrapped_at": "instrumented",
+ "tick_steps": [
+  "migrate",
+  "reconcile",
+  "reap_claims",
+  "connector_health",
+  "probe_gates",
+  "score_predictions",
+  "measure",
+  "second_goal",
+  "accrue_trust",
+  "selfaudit",
+  "unknowns",
+  "goals",
+  "plan",
+  "dispatch",
+  "execute",
+  "check_plus_share",
+  "age_sla",
+  "cost_probe",
+  "pulse",
+  "criticality",
+  "ignition"
+ ],
+ "boot_stages": [
+  "read",
+  "constitute",
+  "qualify",
+  "instrument",
+  "detect",
+  "select",
+  "cases",
+  "plan",
+  "write",
+  "surfaces",
+  "org",
+  "provision",
+  "start",
+  "year_gate",
+  "verify_live"
+ ],
+ "failure_modes": [
+  "dispatch-no-close",
+  "no-deploy-evidence",
+  "k-below-min",
+  "tick-stalled",
+  "sweeper-red",
+  "gate-no-default",
+  "silent-drop",
+  "github-app-org-access",
+  "needs-code-undrained",
+  "executor-idle-with-queue",
+  "dispatch-model-label",
+  "primary-count",
+  "work-queue-stalled"
+ ],
+ "criticality": [
+  {
+   "id": "k_eff",
+   "metric": "k_eff",
+   "op": ">=",
+   "value": "k_min"
+  },
+  {
+   "id": "branching",
+   "metric": "branching_ratio",
+   "op": "between",
+   "value": [
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "no_human_touch",
+   "metric": "human_touches",
+   "op": "==",
+   "value": 0
+  },
+  {
+   "id": "no_ignition_gap",
+   "metric": "open_ignition_gaps",
+   "op": "==",
+   "value": 0
+  },
+  {
+   "id": "calibrated",
+   "metric": "predictions_scored",
+   "op": ">=",
+   "value": 1
+  },
+  {
+   "id": "year_horizon",
+   "metric": "yearsim_horizon_p10_days",
+   "op": ">=",
+   "value": 365
+  }
+ ],
+ "rules": [
+  {
+   "id": "claims-are-code",
+   "detector": [
+    {
+     "file": "scripts/claims.py",
+     "has": "--check"
+    },
+    {
+     "file": "doctrine/claims.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "scripts/claims.py",
+     "has": "Q-CLAIM"
+    }
+   ]
+  },
+  {
+   "id": "no-static-content",
+   "detector": [
+    {
+     "file": "scripts/staticcontent.py",
+     "has": "--check"
+    },
+    {
+     "platform": true,
+     "file": "doctrine/static-content.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "scripts/staticcontent.py",
+     "has": "Q-STATIC"
+    }
+   ]
+  },
+  {
+   "id": "no-waiting-on-owner",
+   "detector": [
+    {
+     "file": "autonomy/failure-modes.json",
+     "has": "gate-no-default"
+    },
+    {
+     "file": "doctrine/standing-order.json",
+     "has": "CODE-ONLY-ORDER"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/selfaudit.js",
+     "has": "ensureItem"
+    },
+    {
+     "file": "autonomy/policy.json",
+     "has": "interrupt_gate"
+    }
+   ]
+  },
+  {
+   "id": "no-owner-secrets",
+   "detector": [
+    {
+     "file": "worker/src/tick.js",
+     "has": "connector_health"
+    },
+    {
+     "platform": true,
+     "file": "doctrine/bootproof.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/tick.js",
+     "has": "GATE-RECONNECT"
+    },
+    {
+     "file": "bootstrap/platform_github_cloudflare.py"
+    }
+   ]
+  },
+  {
+   "id": "live-verification-before-done",
+   "detector": [
+    {
+     "file": "autonomy/failure-modes.json",
+     "has": "no-deploy-evidence"
+    },
+    {
+     "file": "autonomy/criticality.json",
+     "has": "verifier_evidence_prefix"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "bootstrap/bootstrap.py",
+     "has": "def verify_live"
+    },
+    {
+     "file": "worker/src/selfaudit.js",
+     "has": "FM-"
+    }
+   ]
+  },
+  {
+   "id": "generic-core-vs-tenant",
+   "detector": [
+    {
+     "file": "worker/src/tenant.js"
+    },
+    {
+     "test": "worker/test/goals.test.js::tenant"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/vendor"
+    },
+    {
+     "platform": true,
+     "file": "doctrine/tenant-repos.json"
+    }
+   ]
+  },
+  {
+   "id": "one-year-unattended",
+   "detector": [
+    {
+     "file": "scripts/yearsim.py",
+     "has": "--check"
+    },
+    {
+     "file": "autonomy/yearsim.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "bootstrap/bootstrap.py",
+     "has": "def year_gate"
+    },
+    {
+     "file": "scripts/seedlife.py",
+     "has": "--check"
+    }
+   ]
+  },
+  {
+   "id": "server-side-only",
+   "detector": [
+    {
+     "file": "worker/src/handoff.js"
+    },
+    {
+     "file": "worker/src/sweeper.js"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/lane.js"
+    },
+    {
+     "file": "worker/src/sweeper.js",
+     "has": "OPENLOOP"
+    }
+   ]
+  },
+  {
+   "id": "no-silent-drop",
+   "detector": [
+    {
+     "file": "autonomy/failure-modes.json",
+     "has": "silent-drop"
+    },
+    {
+     "file": "autonomy/goals.json",
+     "has": "core.close.drops"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/tick.js",
+     "has": "async reconcile"
+    }
+   ]
+  },
+  {
+   "id": "code-is-the-only-memory",
+   "detector": [
+    {
+     "file": "scripts/check_memory.py"
+    },
+    {
+     "file": "doctrine/standing-order.json",
+     "has": "order"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "scripts/check_memory.py",
+     "has": "stale"
+    },
+    {
+     "file": "doctrine/standing-order.json",
+     "has": "CODE-ONLY-ORDER"
+    }
+   ]
+  },
+  {
+   "id": "green-before-merge",
+   "detector": [
+    {
+     "file": "worker/src/greenguard.js"
+    },
+    {
+     "test": "worker/test/health-ignition.test.js::ignition"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/lane.js",
+     "has": "realRed"
+    }
+   ]
+  },
+  {
+   "id": "criticality-measured-not-declared",
+   "detector": [
+    {
+     "file": "worker/src/ignition.js",
+     "has": "STAGES"
+    },
+    {
+     "file": "worker/src/criticality.js",
+     "has": "computeKEff"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/criticality.js",
+     "has": "deriveIgnitionGaps"
+    },
+    {
+     "file": "worker/src/goals.js",
+     "has": "knob"
+    }
+   ]
+  },
+  {
+   "id": "always-improving",
+   "detector": [
+    {
+     "file": "scripts/improve.py",
+     "has": "--check"
+    },
+    {
+     "file": "autonomy/improve.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/pr-executor.js"
+    },
+    {
+     "file": "worker/src/executor.js"
+    }
+   ]
+  },
+  {
+   "id": "every-failure-mode-has-a-detector",
+   "detector": [
+    {
+     "file": "autonomy/failure-modes.json",
+     "has": "probe"
+    },
+    {
+     "file": "worker/src/selfaudit.js",
+     "has": "probeMode"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/selfaudit.js",
+     "has": "ESCALATE-"
+    },
+    {
+     "file": "worker/src/selfaudit.js",
+     "has": "loopBreak"
+    }
+   ]
+  },
+  {
+   "id": "cold-start-contract",
+   "detector": [
+    {
+     "file": "doctrine/SYSTEM.md"
+    },
+    {
+     "platform": true,
+     "file": "doctrine/coldstart.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "bootstrap/bootstrap.py",
+     "has": "def qualify"
+    },
+    {
+     "platform": true,
+     "file": "foundation/coldstart.py"
+    }
+   ]
+  },
+  {
+   "id": "configs-have-schemas",
+   "detector": [
+    {
+     "file": "doctrine/schemas/catalog.json"
+    },
+    {
+     "platform": true,
+     "file": "foundation/configschema.py",
+     "has": "--check"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "doctrine/schemas/constitution.schema.json"
+    },
+    {
+     "platform": true,
+     "file": "foundation/configschema.py",
+     "has": "--gen"
+    }
+   ]
+  },
+  {
+   "id": "blind-spots-are-measured",
+   "detector": [
+    {
+     "file": "worker/src/costsample.js",
+     "has": "recorded as a sample with an error"
+    },
+    {
+     "file": "worker/src/tick.js",
+     "has": "CONNECTOR-HEALTH-1"
+    },
+    {
+     "file": "worker/src/apprepos.js",
+     "has": "APP-CRED-WATCH-1"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/tick.js",
+     "has": "async cost_probe("
+    },
+    {
+     "file": "worker/src/tick.js",
+     "has": "Q-COST-PROOF-2"
+    }
+   ]
+  },
+  {
+   "id": "one-contract-front-to-back",
+   "detector": [
+    {
+     "file": "worker/src/contract.js",
+     "has": "verify"
+    },
+    {
+     "file": "worker/test/contract.test.js"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/discover.js",
+     "has": "seedSpec"
+    },
+    {
+     "platform": true,
+     "file": "foundation/fleetcontract.py"
+    }
+   ]
+  },
+  {
+   "id": "one-repository-standard",
+   "detector": [
+    {
+     "file": "scripts/surfaces.py"
+    },
+    {
+     "file": "standards/system.schema.json"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/repostandard.js"
+    },
+    {
+     "file": "scripts/branch_cleanup.py"
+    }
+   ]
+  },
+  {
+   "id": "every-manager-runs",
+   "detector": [
+    {
+     "file": "autonomy/managers.json"
+    },
+    {
+     "file": "worker/test/managers.test.js"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/managers.js"
+    },
+    {
+     "platform": true,
+     "file": "foundation/managers.py"
+    }
+   ]
+  },
+  {
+   "id": "open-standards",
+   "detector": [
+    {
+     "file": "scripts/openstd.py",
+     "has": "def check"
+    },
+    {
+     "platform": true,
+     "file": "foundation/openstd.py",
+     "has": "--check"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "scripts/openstd.py",
+     "has": "def drain"
+    },
+    {
+     "platform": true,
+     "file": "foundation/openstd.py",
+     "has": "--drain"
+    }
+   ]
+  },
+  {
+   "id": "one-work-record",
+   "detector": [
+    {
+     "file": "agents/AGENTS.md",
+     "has": "WORK-RECORD-1"
+    },
+    {
+     "platform": true,
+     "file": "foundation/worklog.py",
+     "has": "def stale"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "agents/AGENTS.md",
+     "has": "worklog reap --apply"
+    },
+    {
+     "platform": true,
+     "file": "foundation/worklog.py",
+     "has": "def reap"
+    }
+   ]
+  },
+  {
+   "id": "phased-large-change",
+   "detector": [
+    {
+     "file": "autonomy/phases.json",
+     "has": "final_gate"
+    },
+    {
+     "file": "worker/src/orchestrate.js",
+     "has": "adversarial"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "scripts/phasework.py",
+     "has": "def validate"
+    },
+    {
+     "file": "worker/src/orchestrate.js",
+     "has": "REVIEWERS"
+    }
+   ]
+  },
+  {
+   "id": "every-essential-variable-holds-a-veto",
+   "detector": [
+    {
+     "file": "worker/src/ashby.js",
+     "has": "export function upsets"
+    },
+    {
+     "file": "worker/src/regulation.js",
+     "has": "export async function varietyReading"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/goals.js",
+     "has": "async function vetoers"
+    },
+    {
+     "file": "worker/src/ashby.js",
+     "has": "export function nextTrial"
+    }
+   ]
+  },
+  {
+   "id": "second-goal-in-code",
+   "detector": [
+    {
+     "file": "worker/src/secondloop.js",
+     "has": "export function twoGoal"
+    },
+    {
+     "file": "autonomy/secondloop.json",
+     "has": "references-only"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/secondloop.js",
+     "has": "export async function secondGoalStep"
+    },
+    {
+     "file": "worker/src/organization.js",
+     "has": "export function prescribe"
+    }
+   ]
+  },
+  {
+   "id": "automation-never-discards-work",
+   "detector": [
+    {
+     "file": "worker/src/prsafe.js",
+     "has": "export async function livePr"
+    }
+   ],
+   "remediation": [
+    {
+     "file": "worker/src/prsafe.js",
+     "has": "export async function safeClose"
+    },
+    {
+     "file": "worker/src/sweeper.js",
+     "has": "safeClose"
+    }
+   ]
+  },
+  {
+   "id": "machine-readable-by-birth",
+   "detector": [
+    {
+     "file": "scripts/repoconform.py",
+     "has": "VALIDATORS"
+    },
+    {
+     "file": "autonomy/repo-conformance.json",
+     "has": "\"validator\""
+    }
+   ],
+   "remediation": [
+    {
+     "file": "scripts/surfaces.py",
+     "has": "def scaffold"
+    },
+    {
+     "file": "scripts/surfaces.py",
+     "has": "def adopt"
+    }
+   ]
+  }
+ ]
+}

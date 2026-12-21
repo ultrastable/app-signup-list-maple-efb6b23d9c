@@ -1,0 +1,13 @@
+[
+  {
+    "id": "GATE-IDEA",
+    "what": "Say what your system should do",
+    "why_gated": "Only the owner knows the idea",
+    "default_in_effect": "nothing is staffed or started; the form stays open and is checked on every run",
+    "prepared_by_fleet": "a form with one question, in the repository itself",
+    "closing_probe": "IDEA.md no longer holds the template's example",
+    "connect": "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c/issues/new?template=start.yml",
+    "say": "Say what your system should do",
+    "say_default": "nothing is staffed or started; the form stays open and is checked on every run"
+  }
+]

@@ -1,6 +1,6 @@
-# Ultrastable seed
+# app-signup-list-maple-efb6b23d9c
 
-> The code-only kernel a new autonomous system starts from: bootstrapper, tick Worker, roles, agent instructions and the loops that take it to criticality. A copy of seed/ in the Ultrastable platform.
+> app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers.
 
 Every tick the system reconciles its state, takes its highest-priority item, does it, verifies it through an independent path, scores the prediction it logged and files the next improvement.
 
@@ -24,7 +24,7 @@ Every tick the system reconciles its state, takes its highest-priority item, doe
 
 ## Optional
 
-- [Source](https://github.com/ultrastable/seed): the repository
+- [Source](https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c): the repository
 - [LICENSE](LICENSE): the licence, LicenseRef-Ultrastable-USL-1.0
 - [CONTRIBUTING.md](CONTRIBUTING.md): how work is contributed
 - [SECURITY.md](SECURITY.md): how to report a vulnerability

@@ -1,23 +1,23 @@
 {
   "$schema_version": "0.1.0",
   "identity": {
-    "name": "Ultrastable seed",
-    "slug": "seed",
-    "summary": "The code-only kernel a new autonomous system starts from: bootstrapper, tick Worker, roles, agent instructions and the loops that take it to criticality. A copy of seed/ in the Ultrastable platform.",
-    "repo": "ultrastable/seed",
+    "name": "app-signup-list-maple-efb6b23d9c",
+    "slug": "app-signup-list-maple-efb6b23d9c",
+    "summary": "app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers.",
+    "repo": "ultrastable/app-signup-list-maple-efb6b23d9c",
     "public_url": null,
     "license": "LicenseRef-Ultrastable-USL-1.0",
     "topics": [
       "autonomous-agents",
+      "built-on-ultrastable",
       "cloudflare-workers",
-      "template",
       "ultrastable"
     ],
-    "layer": "template",
+    "layer": "seeded-system",
     "parent": "ultrastable/ultrastable",
     "visibility": "public",
     "visibility_reason": "DISCOVER-1: public by default",
-    "status": "live",
+    "status": "planned",
     "loop": "Every tick the system reconciles its state, takes its highest-priority item, does it, verifies it through an independent path, scores the prediction it logged and files the next improvement.",
     "runs_as": []
   },
@@ -26,8 +26,12 @@
     "worker_name": "{slug}-ultrastable",
     "d1_database": "{slug}-ultrastable",
     "tick_cron": "*/10 * * * *",
-    "supported": ["cloudflare-workers"],
-    "portability_proofs_only": ["gcp-cloud-run"]
+    "supported": [
+      "cloudflare-workers"
+    ],
+    "portability_proofs_only": [
+      "gcp-cloud-run"
+    ]
   },
   "roles": [
     {
