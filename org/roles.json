@@ -1,0 +1,156 @@
+[
+  {
+    "id": "portfolio-manager-1",
+    "role": "portfolio-manager",
+    "project": null,
+    "tick_every": 6,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "project-manager-1",
+    "role": "project-manager",
+    "project": "OUT-1",
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "project-manager-2",
+    "role": "project-manager",
+    "project": "OUT-2",
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "project-manager-3",
+    "role": "project-manager",
+    "project": "OUT-3",
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "product-manager-1",
+    "role": "product-manager",
+    "project": "OUT-1",
+    "tick_every": 3,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "product-manager-2",
+    "role": "product-manager",
+    "project": "OUT-2",
+    "tick_every": 3,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "product-manager-3",
+    "role": "product-manager",
+    "project": "OUT-3",
+    "tick_every": 3,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "staff-1",
+    "role": "staff",
+    "project": null,
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "reviewer-1",
+    "role": "reviewer",
+    "project": null,
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "operations-1",
+    "role": "operations",
+    "project": null,
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "funding-manager-1",
+    "role": "funding-manager",
+    "project": null,
+    "tick_every": 6,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "outreach-manager-1",
+    "role": "outreach-manager",
+    "project": null,
+    "tick_every": 3,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "outreach-coordinator-1",
+    "role": "outreach-coordinator",
+    "project": null,
+    "tick_every": 1,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "research-publisher-1",
+    "role": "research-publisher",
+    "project": null,
+    "tick_every": 6,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "marketing-manager-1",
+    "role": "marketing-manager",
+    "project": null,
+    "tick_every": 6,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "legal-ip-manager-1",
+    "role": "legal-ip-manager",
+    "project": null,
+    "tick_every": 12,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "customer-success-1",
+    "role": "customer-success",
+    "project": null,
+    "tick_every": 3,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "org-designer-1",
+    "role": "org-designer",
+    "project": null,
+    "tick_every": 12,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "program-manager-1",
+    "role": "program-manager",
+    "project": null,
+    "tick_every": 4,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "infrastructure-manager-1",
+    "role": "infrastructure-manager",
+    "project": null,
+    "tick_every": 2,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "design-manager-1",
+    "role": "design-manager",
+    "project": null,
+    "tick_every": 6,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "id": "uiux-manager-1",
+    "role": "uiux-manager",
+    "project": null,
+    "tick_every": 6,
+    "model": "claude-haiku-5-5"
+  }
+]

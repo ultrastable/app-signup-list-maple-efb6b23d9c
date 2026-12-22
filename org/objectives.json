@@ -1,0 +1,181 @@
+{
+  "layer": {
+    "level": 0,
+    "parent": ""
+  },
+  "objectives": [
+    {
+      "id": "OBJ-1",
+      "statement": "Do what the idea says and keep doing it",
+      "owner_role": "product-manager-1"
+    },
+    {
+      "id": "OBJ-2",
+      "statement": "Check its own health every cycle and file its own repairs",
+      "owner_role": "product-manager-2"
+    },
+    {
+      "id": "OBJ-3",
+      "statement": "Stay inside 5 USD a month",
+      "owner_role": "product-manager-3"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "M-OBJ-1-declared",
+      "objective_id": "OBJ-1",
+      "name": "Do what the idea says and keep doing it: open work items past their deadline, target 0",
+      "kind": "target",
+      "source": "declared",
+      "spec": "open work items past their deadline, target 0",
+      "op": ">=",
+      "threshold": 0,
+      "grace_hours": 0,
+      "owner_role": "product-manager-1",
+      "remedy": "Declared by the owner; the metric exists only once a probe reads it."
+    },
+    {
+      "id": "M-OBJ-2-declared",
+      "objective_id": "OBJ-2",
+      "name": "Check its own health every cycle and file its own repairs: open work items past their deadline, target 0",
+      "kind": "target",
+      "source": "declared",
+      "spec": "open work items past their deadline, target 0",
+      "op": ">=",
+      "threshold": 0,
+      "grace_hours": 0,
+      "owner_role": "product-manager-2",
+      "remedy": "Declared by the owner; the metric exists only once a probe reads it."
+    },
+    {
+      "id": "M-OBJ-3-declared",
+      "objective_id": "OBJ-3",
+      "name": "Stay inside 5 USD a month: open work items past their deadline, target 0",
+      "kind": "target",
+      "source": "declared",
+      "spec": "open work items past their deadline, target 0",
+      "op": ">=",
+      "threshold": 0,
+      "grace_hours": 0,
+      "owner_role": "product-manager-3",
+      "remedy": "Declared by the owner; the metric exists only once a probe reads it."
+    },
+    {
+      "id": "M-tick-heartbeat",
+      "objective_id": null,
+      "name": "ticks completed in the last hour",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "tick_runs_completed_1h",
+      "op": ">=",
+      "threshold": 5,
+      "grace_hours": 1.5,
+      "owner_role": "operations",
+      "remedy": "The clock is not turning. Check the Worker cron, the D1 binding and the last tick_runs.errors."
+    },
+    {
+      "id": "M-acting",
+      "objective_id": null,
+      "name": "dispatches in the last 24 hours",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "dispatches_24h",
+      "op": ">=",
+      "threshold": 1,
+      "grace_hours": 6,
+      "owner_role": "operations",
+      "remedy": "Ticks run but nothing is handed to a role. Check ready items, role rows and the executor."
+    },
+    {
+      "id": "M-closing",
+      "objective_id": null,
+      "name": "items finished in the last 7 days",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "items_done_7d",
+      "op": ">=",
+      "threshold": 1,
+      "grace_hours": 48,
+      "owner_role": "portfolio-manager",
+      "remedy": "Work starts but nothing closes. Find the stuck stage (review, merge, verify) and fix it."
+    },
+    {
+      "id": "M-verified",
+      "objective_id": null,
+      "name": "independently verified outcomes in the last 7 days",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "verified_outcomes_7d",
+      "op": ">=",
+      "threshold": 1,
+      "grace_hours": 48,
+      "owner_role": "reviewer",
+      "remedy": "Nothing was verified by a second path. Check that the reviewer role is dispatched and records outcomes."
+    },
+    {
+      "id": "M-no-drops",
+      "objective_id": null,
+      "name": "silent drops in the last 7 days",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "silent_drops_7d",
+      "op": "<=",
+      "threshold": 0,
+      "grace_hours": 0,
+      "owner_role": "portfolio-manager",
+      "remedy": "An item left the active set with no disposition. Find it and give it one."
+    },
+    {
+      "id": "M-pace",
+      "objective_id": null,
+      "name": "share of loop runs in 24 hours that returned work (idle runs are not progress)",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "beats_productive_share_24h",
+      "op": ">=",
+      "threshold": 0.05,
+      "grace_hours": 24,
+      "owner_role": "operations",
+      "remedy": "Most loop runs return nothing. Lengthen the cadence of idle loops and shorten productive ones (core/pace plan)."
+    },
+    {
+      "id": "M-cost",
+      "objective_id": null,
+      "name": "largest share of a free daily limit used today (1 = the whole free day)",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "free_tier_peak_share",
+      "op": "<=",
+      "threshold": 0.8,
+      "grace_hours": 0,
+      "owner_role": "operations",
+      "remedy": "A free daily limit is nearly spent. Lengthen idle loops (pace.json) and cut the heaviest reader before the plan sheds work."
+    },
+    {
+      "id": "M-storage",
+      "objective_id": null,
+      "name": "share of the per-database size limit this D1 uses (1 = full: every write refused)",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "db_size_share",
+      "op": "<=",
+      "threshold": 0.6,
+      "grace_hours": 0,
+      "owner_role": "operations",
+      "remedy": "The database is past 60% of its size limit. Check retention (autonomy/retention.json), seal and prune the audit chain, and move bulk history to R2 before writes are refused."
+    },
+    {
+      "id": "M-instrumented",
+      "objective_id": null,
+      "name": "objectives without a probe-backed target metric",
+      "kind": "liveness",
+      "source": "builtin",
+      "spec": "objectives_without_probe",
+      "op": "<=",
+      "threshold": 0,
+      "grace_hours": 1,
+      "owner_role": "product-manager",
+      "remedy": "Ask what the owner would check to know this objective is being met, then insert a target metric with a builtin, sql or http probe."
+    }
+  ]
+}

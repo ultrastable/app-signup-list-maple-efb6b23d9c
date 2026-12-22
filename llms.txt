@@ -1,6 +1,6 @@
-# app-signup-list-maple-efb6b23d9c
+# A signup list for the
 
-> app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers.
+> a signup list for the Maple Street neighbourhood bake sale, ongoing weekly
 
 Every tick the system reconciles its state, takes its highest-priority item, does it, verifies it through an independent path, scores the prediction it logged and files the next improvement.
 

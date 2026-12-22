@@ -1,0 +1,145 @@
+[
+  {
+    "id": "KIT-0",
+    "title": "Charter recorded: idea, users, outcomes, constraints in org/charter.md",
+    "kind": "work",
+    "project": null,
+    "owner_role": "portfolio-manager",
+    "trigger_on": null,
+    "done_check": "org/charter.md committed",
+    "closing_probe": "git log -- org/charter.md",
+    "priority": 10
+  },
+  {
+    "id": "KIT-1",
+    "title": "Repos exist, default branch protected, AGENTS.md in place",
+    "kind": "work",
+    "project": null,
+    "owner_role": "operations",
+    "trigger_on": "KIT-0",
+    "done_check": "every repo has agents/AGENTS.md on main and branch protection on",
+    "closing_probe": "GitHub API: protection on main",
+    "priority": 11
+  },
+  {
+    "id": "KIT-2",
+    "title": "Runtime provisioned: D1 migrated and seeded, Worker deployed with the cron",
+    "kind": "work",
+    "project": null,
+    "owner_role": "operations",
+    "trigger_on": "KIT-0",
+    "done_check": "wrangler deployments list shows the Worker; D1 has roles rows",
+    "closing_probe": "GET /health returns JSON",
+    "priority": 12
+  },
+  {
+    "id": "KIT-3",
+    "title": "Heartbeat observed: six complete ticks in one hour",
+    "kind": "work",
+    "project": null,
+    "owner_role": "operations",
+    "trigger_on": "KIT-2",
+    "done_check": "tick_runs_completed_1h >= 6",
+    "closing_probe": "GET /health ok=true",
+    "priority": 13
+  },
+  {
+    "id": "KIT-5",
+    "title": "Every objective has a probe-backed target metric (M-instrumented healthy)",
+    "kind": "work",
+    "project": null,
+    "owner_role": "product-manager",
+    "trigger_on": "KIT-3",
+    "done_check": "metrics_in_breach excludes M-instrumented and objectives_without_probe = 0",
+    "closing_probe": "metric:M-instrumented",
+    "priority": 14
+  },
+  {
+    "id": "KIT-6",
+    "title": "Clock proof: heartbeat, acting, closing and verified liveness metrics all healthy",
+    "kind": "work",
+    "project": null,
+    "owner_role": "operations",
+    "trigger_on": "KIT-3",
+    "done_check": "M-tick-heartbeat, M-acting, M-closing, M-verified read healthy",
+    "closing_probe": "metric:M-closing",
+    "priority": 15
+  },
+  {
+    "id": "KIT-4",
+    "title": "Reports reach the owner's channel in four lines",
+    "kind": "work",
+    "project": null,
+    "owner_role": "operations",
+    "trigger_on": "KIT-3",
+    "done_check": "a tick report is visible in the channel",
+    "closing_probe": "channel shows last tick id",
+    "priority": 16
+  },
+  {
+    "id": "KIT-8",
+    "title": "First plus accepted into the reserved share",
+    "kind": "work",
+    "project": null,
+    "owner_role": "product-manager",
+    "trigger_on": "KIT-3",
+    "done_check": "one item of kind plus is done",
+    "closing_probe": "SELECT COUNT(*) FROM items WHERE kind='plus' AND status='done'",
+    "priority": 17
+  },
+  {
+    "id": "KIT-7",
+    "title": "Analytics live: beacon on every site, scoreboard registered (analytics/analytics.js REGISTRY), collector self-check green",
+    "kind": "work",
+    "project": null,
+    "owner_role": "operations",
+    "trigger_on": "KIT-2",
+    "done_check": "GET /api/analytics shows collector_selfcheck = 1 and every metric has a trigger or exemption",
+    "closing_probe": "GET /api/analytics with the bearer token returns breaches and metrics",
+    "priority": 18
+  },
+  {
+    "id": "OUT-1",
+    "title": "Outcome: Do what the idea says and keep doing it",
+    "kind": "work",
+    "project": "OUT-1",
+    "owner_role": "product-manager",
+    "trigger_on": "KIT-0",
+    "done_check": "roadmap of at most five items, each with goal, user and success metric",
+    "closing_probe": "items with project OUT-1 exist with metrics",
+    "priority": 31
+  },
+  {
+    "id": "OUT-2",
+    "title": "Outcome: Check its own health every cycle and file its own repairs",
+    "kind": "work",
+    "project": "OUT-2",
+    "owner_role": "product-manager",
+    "trigger_on": "KIT-0",
+    "done_check": "roadmap of at most five items, each with goal, user and success metric",
+    "closing_probe": "items with project OUT-2 exist with metrics",
+    "priority": 32
+  },
+  {
+    "id": "OUT-3",
+    "title": "Outcome: Stay inside 5 USD a month",
+    "kind": "work",
+    "project": "OUT-3",
+    "owner_role": "product-manager",
+    "trigger_on": "KIT-0",
+    "done_check": "roadmap of at most five items, each with goal, user and success metric",
+    "closing_probe": "items with project OUT-3 exist with metrics",
+    "priority": 33
+  },
+  {
+    "id": "BOOT-PROVISION",
+    "title": "Boot stage 'provision' blocked: no hosting sign-in yet (['cloudflare', 'cloudflare_account']): one card with one link (GATE-RUNTIME); tried again on the next run",
+    "owner_role": "operations",
+    "done_check": "bootstrap.py --apply reports stage 'provision' ok",
+    "closing_probe": "org/boot-log.json stage provision status ok",
+    "priority": 0,
+    "kind": "work",
+    "project": null,
+    "trigger_on": null
+  }
+]

@@ -1,8 +1,8 @@
 {
  "@context": "https://w3id.org/codemeta/3.0",
  "@type": "SoftwareSourceCode",
- "name": "app-signup-list-maple-efb6b23d9c",
- "description": "app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers.",
+ "name": "A signup list for the",
+ "description": "a signup list for the Maple Street neighbourhood bake sale, ongoing weekly",
  "codeRepository": "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c",
  "url": "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c",
  "license": "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c/blob/main/LICENSE",

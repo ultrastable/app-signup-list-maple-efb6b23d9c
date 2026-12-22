@@ -1,9 +1,9 @@
 {
   "$schema_version": "0.1.0",
   "identity": {
-    "name": "app-signup-list-maple-efb6b23d9c",
+    "name": "A signup list for the",
     "slug": "app-signup-list-maple-efb6b23d9c",
-    "summary": "app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers.",
+    "summary": "a signup list for the Maple Street neighbourhood bake sale, ongoing weekly",
     "repo": "ultrastable/app-signup-list-maple-efb6b23d9c",
     "public_url": null,
     "license": "LicenseRef-Ultrastable-USL-1.0",

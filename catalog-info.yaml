@@ -3,8 +3,8 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: app-signup-list-maple-efb6b23d9c
-  title: "app-signup-list-maple-efb6b23d9c"
-  description: "app-signup-list-maple-efb6b23d9c: an autonomous system started from the Ultrastable seed and run by its own managers."
+  title: "A signup list for the"
+  description: "a signup list for the Maple Street neighbourhood bake sale, ongoing weekly"
   annotations:
     github.com/project-slug: ultrastable/app-signup-list-maple-efb6b23d9c
     backstage.io/source-location: "url:https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c"

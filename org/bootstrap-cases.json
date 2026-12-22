@@ -1,0 +1,79 @@
+{
+  "facts": {
+    "budget_usd_per_month": 5.0,
+    "has_org_admin_token": true,
+    "has_social_accounts": true,
+    "has_sender_identity": true,
+    "provided_by_host": "ultrastable"
+  },
+  "applicable": [
+    "BC-3",
+    "BC-4",
+    "BC-9",
+    "BC-13"
+  ],
+  "cards": [
+    {
+      "id": "ENTITY",
+      "what": "Choose and register the owning entity and assign the IP to it",
+      "say": "Choose the legal owner of your work (you or a company you set up)",
+      "why": "a legal act with the owner's identity and money",
+      "default": "projects run in the owner's own name; entity-only programmes stay deferred",
+      "say_default": "your work stays in your own name and programmes that need a company wait",
+      "probe": "entity name set in LICENSE and applicant.json",
+      "cases": [
+        "BC-3"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "case": "BC-3",
+      "step": "Apply as an individual where the programme allows it (open-source funders, research grants); mark entity-only programmes as deferred in the registry with the reason",
+      "probe": "every deferred packet names the missing prerequisite"
+    },
+    {
+      "case": "BC-3",
+      "step": "Keep packets drafted so they ship the day an entity exists",
+      "probe": "funding_packet.py reports drafted, none stale"
+    },
+    {
+      "case": "BC-4",
+      "step": "Add an e-mail forwarding alias at the domain's DNS or registrar through the platform API (reversible; nothing is bought)",
+      "probe": "a test message to the alias reaches the owner's inbox"
+    },
+    {
+      "case": "BC-4",
+      "step": "Use the alias as the reply route in packets only after the probe passes",
+      "probe": "packet reply route equals the alias"
+    },
+    {
+      "case": "BC-9",
+      "step": "Read each research funder's eligibility at the source and mark individual-eligible, institution-required and unknown",
+      "probe": "registry rows carry the eligibility note"
+    },
+    {
+      "case": "BC-9",
+      "step": "For institution-required programmes, draft a host-institution inquiry through the same outreach pipeline (published contact routes only)",
+      "probe": "a host-inquiry packet exists"
+    },
+    {
+      "case": "BC-13",
+      "step": "Run everything through scheduled workflows and the platform connectors; no step depends on the owner's device",
+      "probe": "boot-log surfaces shows a workflow route ok"
+    },
+    {
+      "case": "BC-13",
+      "step": "Queue cards with defaults in effect; they wait without blocking other work",
+      "probe": "dashboard shows each card with its default"
+    }
+  ],
+  "assumed": [
+    "has_entity",
+    "has_domain_email",
+    "has_institution",
+    "funder_sites_reachable",
+    "device_reachable",
+    "repo_writable"
+  ]
+}

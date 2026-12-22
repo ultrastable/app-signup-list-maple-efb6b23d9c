@@ -1,12 +1,10 @@
 {
- "state": "waiting-for-idea",
- "headline": "tell it your idea",
- "link": "https://github.com/ultrastable/app-signup-list-maple-efb6b23d9c/issues/new?template=start.yml",
+ "state": "needs-home",
+ "headline": "planned; needs a place to run",
+ "link": "https://ultrastable.io/start?idea=a%20signup%20list%20for%20the%20Maple%20Street%20neighbourhood%20bake%20sale%2C%20ongoing%20weekly",
  "manual_steps": 0,
- "say": "Your system is ready to start. It needs one thing from you: what it should do, in your own words.",
- "doing": "Nothing is built until you say. The form has one question; everything after that is done for you.",
- "link_words": "Tell it your idea",
- "cards_with_links": [
-  "GATE-IDEA"
- ]
+ "say": "Your system is planned: its managers, first work items and checks are written down. It does not have a place to run yet.",
+ "doing": "One click runs it on Ultrastable's own account, with nothing to set up. Until then the plan is kept and the start is tried again every day and after every change, and this note is updated when it changes.",
+ "link_words": "Run it for me",
+ "cards_with_links": []
 }
