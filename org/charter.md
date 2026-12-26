@@ -1,6 +1,6 @@
 # A signup list for the: charter
 
-Bootstrapped by ultrastable/seed 0.1.0 on 2026-12-25. Source: IDEA.md.
+Bootstrapped by ultrastable/seed 0.1.0 on 2026-12-26. Source: IDEA.md.
 
 ## Idea
 

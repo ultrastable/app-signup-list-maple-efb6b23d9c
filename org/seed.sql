@@ -3,7 +3,7 @@
 INSERT OR IGNORE INTO org (key, value) VALUES ('name', 'A signup list for the');
 INSERT OR IGNORE INTO org (key, value) VALUES ('slug', 'app-signup-list-maple-efb6b23d9c');
 INSERT OR IGNORE INTO org (key, value) VALUES ('seed_version', '0.1.0');
-INSERT OR IGNORE INTO org (key, value) VALUES ('booted_at', '2026-12-25T12:09:40+00:00');
+INSERT OR IGNORE INTO org (key, value) VALUES ('booted_at', '2026-12-26T11:38:55+00:00');
 INSERT OR IGNORE INTO roles (id, role, project, tick_every, model) VALUES ('portfolio-manager-1', 'portfolio-manager', NULL, 6, 'claude-haiku-5-5');
 INSERT OR IGNORE INTO roles (id, role, project, tick_every, model) VALUES ('project-manager-1', 'project-manager', 'OUT-1', 1, 'claude-haiku-5-5');
 INSERT OR IGNORE INTO roles (id, role, project, tick_every, model) VALUES ('project-manager-2', 'project-manager', 'OUT-2', 1, 'claude-haiku-5-5');
